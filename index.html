@@ -62,18 +62,124 @@ footer a{color:var(--lgold);font-weight:700}
 a.card{display:block;transition:transform .15s,box-shadow .15s}
 a.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(6,57,43,.16)}
 .go{color:var(--green);font-weight:800}
+
+/* ===== Premium 3D layer ===== */
+:root{--shadow-lg:0 30px 70px rgba(6,57,43,.18),0 8px 22px rgba(6,57,43,.12);--shadow-md:0 18px 44px rgba(6,57,43,.14),0 4px 14px rgba(6,57,43,.08)}
+body{background:
+ radial-gradient(900px 500px at 85% -5%,rgba(214,190,143,.35),transparent 60%),
+ radial-gradient(800px 520px at -10% 22%,rgba(11,90,67,.14),transparent 60%),
+ radial-gradient(700px 500px at 110% 68%,rgba(180,90,125,.10),transparent 60%),
+ var(--cream);overflow-x:hidden}
+header{box-shadow:0 10px 34px rgba(6,57,43,.10);border-bottom:1px solid rgba(176,141,87,.5)}
+nav a{position:relative;padding:.35rem 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--lgold));transition:width .3s}
+nav a:hover:after{width:100%}
+.btn{position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(6,57,43,.22),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(6,57,43,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover:after{transform:translateX(120%)}
+.btn.ghost{background:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.hero{position:relative;overflow:hidden;padding:5.2rem 1.2rem 4.6rem;
+ background:
+ radial-gradient(620px 420px at 50% 6%,rgba(214,190,143,.5),transparent 65%),
+ radial-gradient(420px 320px at 12% 30%,rgba(11,90,67,.18),transparent 65%),
+ radial-gradient(420px 320px at 88% 26%,rgba(176,141,87,.22),transparent 65%),
+ linear-gradient(180deg,#fbf7ee,var(--cream))}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+ background:
+  repeating-linear-gradient(45deg,rgba(176,141,87,.55) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(-45deg,rgba(176,141,87,.55) 0 1px,transparent 1px 34px);
+ -webkit-mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);
+ mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;opacity:.75}
+.orb.o1{width:150px;height:150px;left:6%;top:12%;background:radial-gradient(circle at 32% 30%,#fff8e6,#d6be8f 55%,rgba(176,141,87,.15));box-shadow:0 30px 60px rgba(176,141,87,.35);animation:floaty 7s ease-in-out infinite}
+.orb.o2{width:96px;height:96px;right:8%;top:18%;background:radial-gradient(circle at 32% 30%,#eafff4,#0b5a43 60%,rgba(6,57,43,.2));box-shadow:0 26px 52px rgba(6,57,43,.35);animation:floaty 8.5s ease-in-out infinite reverse}
+.orb.o3{width:58px;height:58px;right:18%;bottom:14%;background:radial-gradient(circle at 32% 30%,#fff,#e9c9a8 60%,rgba(176,141,87,.2));box-shadow:0 18px 38px rgba(176,141,87,.35);animation:floaty 6s ease-in-out infinite}
+.fstar{position:absolute;color:var(--gold);pointer-events:none;text-shadow:0 6px 18px rgba(176,141,87,.55);animation:floaty 6.5s ease-in-out infinite}
+.fstar.s1{left:15%;top:22%;font-size:2rem}.fstar.s2{right:15%;top:34%;font-size:1.5rem;animation-delay:1.2s}
+.fstar.s3{left:22%;bottom:20%;font-size:1.3rem;animation-delay:.6s}.fstar.s4{right:24%;bottom:28%;font-size:2.3rem;animation-delay:1.8s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(6deg)}}
+.hero .arch{filter:drop-shadow(0 38px 50px rgba(6,57,43,.28));transform-style:preserve-3d;will-change:transform;transition:transform .35s ease-out}
+.hero .logo{filter:drop-shadow(0 18px 26px rgba(6,57,43,.35));transform:translateX(-50%) translateZ(46px)}
+.hero .arch:before{content:"";position:absolute;inset:9% 7% 4%;border-radius:999px 999px 28px 28px;
+ background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(247,243,235,.45));
+ box-shadow:inset 0 0 0 1px rgba(176,141,87,.45),inset 0 -30px 60px rgba(214,190,143,.35),0 30px 60px rgba(6,57,43,.16);backdrop-filter:blur(3px)}
+.hero .arch>img.frame{position:relative;z-index:1}.hero .logo{z-index:2}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7),0 18px 36px rgba(6,57,43,.16)}
+.gold-divider{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.7rem auto 0;max-width:420px}
+.gold-divider i{height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent);background-size:200% 100%;animation:shimmer 3.2s linear infinite}
+.gold-divider b{color:var(--gold);font-size:1.25rem;text-shadow:0 6px 16px rgba(176,141,87,.5)}
+@keyframes shimmer{to{background-position:-200% 0}}
+section{position:relative}
+.kicker{display:flex;align-items:center;justify-content:center;gap:.8rem}
+.kicker:before,.kicker:after{content:"✦";color:var(--gold);font-size:.75rem;letter-spacing:0}
+.project .kicker{justify-content:flex-start}.project .kicker:after{display:none}
+h2{text-shadow:0 14px 30px rgba(6,57,43,.13)}
+.grid{perspective:1200px}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,252,245,.88));
+ border:1px solid rgba(176,141,87,.5);box-shadow:var(--shadow-md);transform-style:preserve-3d;
+ transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:radial-gradient(320px 180px at 85% -10%,rgba(214,190,143,.5),transparent 60%)}
+.card:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .75s}
+.card:hover{transform:translateY(-10px) rotateX(4deg) rotateY(-4deg);box-shadow:var(--shadow-lg)}
+.card:hover:after{left:130%}
+.card .star{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;font-size:1.55rem;
+ background:linear-gradient(145deg,#fff8ea,#ecd9ae);border:1px solid rgba(176,141,87,.55);
+ box-shadow:0 14px 28px rgba(176,141,87,.28),inset 0 1px 0 #fff;transform:translateZ(30px)}
+.card h3,.card p,.card .course-meta,.card .go{position:relative;transform:translateZ(18px)}
+.tabs{perspective:800px}
+.tab{box-shadow:0 12px 26px rgba(6,57,43,.12),inset 0 1px 0 #fff;transition:transform .25s,box-shadow .25s,background .25s}
+.tab:hover{transform:translateY(-3px) rotateX(6deg)}
+.tab.active{background:linear-gradient(145deg,var(--green),var(--deep));box-shadow:0 18px 36px rgba(6,57,43,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.panel.active .card{animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both}
+.panel.active .card:nth-child(2){animation-delay:.05s}.panel.active .card:nth-child(3){animation-delay:.1s}
+.panel.active .card:nth-child(4){animation-delay:.15s}.panel.active .card:nth-child(5){animation-delay:.2s}
+.panel.active .card:nth-child(6){animation-delay:.25s}.panel.active .card:nth-child(7){animation-delay:.3s}
+.panel.active .card:nth-child(8){animation-delay:.35s}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) rotateX(10deg)}to{opacity:1;transform:none}}
+.project{box-shadow:var(--shadow-lg);border:1px solid rgba(214,190,143,.55);transform-style:preserve-3d;
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.project:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+ background:repeating-linear-gradient(45deg,rgba(255,255,255,.8) 0 1px,transparent 1px 30px),
+ repeating-linear-gradient(-45deg,rgba(255,255,255,.8) 0 1px,transparent 1px 30px)}
+.project:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(560px 300px at 88% -10%,rgba(255,255,255,.32),transparent 60%)}
+.project:hover{transform:translateY(-7px);box-shadow:0 42px 88px rgba(6,57,43,.26),0 12px 28px rgba(6,57,43,.16)}
+.project>*{position:relative;z-index:1}
+.chip{backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.mock{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(250,245,232,.92));
+ box-shadow:0 34px 64px rgba(0,0,0,.36),inset 0 1px 0 #fff;border:1px solid rgba(214,190,143,.7);
+ transform:perspective(900px) rotateY(-9deg) rotateX(4deg) rotate(-1deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.project:hover .mock{transform:perspective(900px) rotateY(-3deg) rotateX(1deg) translateY(-6px)}
+.dark{position:relative;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(214,190,143,.55);
+ background:radial-gradient(620px 340px at 50% -10%,rgba(214,190,143,.34),transparent 62%),linear-gradient(155deg,#0b5a43,#06392b 58%,#042a20)}
+.dark:before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+ background:repeating-linear-gradient(45deg,rgba(214,190,143,.9) 0 1px,transparent 1px 32px),
+ repeating-linear-gradient(-45deg,rgba(214,190,143,.9) 0 1px,transparent 1px 32px)}
+.dark>*{position:relative;z-index:1}
+.dark img{filter:drop-shadow(0 24px 34px rgba(0,0,0,.4))}
+footer{position:relative;overflow:hidden;background:radial-gradient(700px 320px at 50% -20%,rgba(214,190,143,.3),transparent 62%),linear-gradient(180deg,#07402f,#042a20)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.orb.o1{width:84px;height:84px}.orb.o2{width:60px;height:60px}.fstar.s4{display:none}
+ .project{padding:1.6rem}.mock{transform:perspective(900px) rotateY(-4deg) rotateX(2deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <header>
 <a href="#"><img src="assets/logo.png" alt="The Rushd Institute"></a>
-<nav><a href="#about">About</a><a href="#courses">Courses</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#contact">Contact</a></nav>
+<nav><a href="#about">About</a><a href="#courses">Courses</a><a href="#projects">Sites</a><a href="#founder">Founder</a><a href="#contact">Contact</a></nav>
 <a class="btn gold" href="#courses">Join</a>
 </header>
 
-<div class="hero">
+<div class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="fstar s1">✦</span><span class="fstar s2">✦</span><span class="fstar s3">✦</span><span class="fstar s4">✦</span>
 <div class="arch"><img class="frame" src="assets/arch.png" alt=""><img class="logo" src="assets/logo.png" alt="The Rushd Institute for Islamic Studies"></div>
 <h1>Knowledge with light.<br>Learning with heart.</h1>
 <p class="lede">The Rushd Institute for Islamic Studies offers clear, authentic online Islamic learning for Malayalam speakers everywhere.</p>
-<div class="actions"><a class="btn gold" href="#courses">View courses</a><a class="btn ghost" href="#about">About Rushd</a></div>
+<div class="gold-divider"><i></i><b>✦</b><i></i></div><div class="actions"><a class="btn gold" href="#courses">View courses</a><a class="btn ghost" href="#about">About Rushd</a></div>
 </div>
 
 <section id="about">
@@ -88,15 +194,15 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(6,57,43,.16)
 
 <section id="courses">
 <p class="kicker">Courses</p><h2>Learn with Rushd</h2>
-<p class="sub">Choose your section. Tap any course and it opens directly in its own section on Manara, with lessons, exam and certificate.</p>
+<p class="sub">Choose your section. Men courses open on Manara, women courses on Sidra, kids courses on Rumman, each with lessons, exam and certificate.</p>
 <div class="tabs">
 <button class="tab active" data-panel="men">🕌 Men · പുരുഷന്മാർ</button>
-<button class="tab" data-panel="women">🌸 Women · വനിതകൾ</button>
-<button class="tab" data-panel="kids">⭐ Kids · കുട്ടികൾ</button>
+<button class="tab" data-panel="women">🌸 Sidra · സിദ്ര</button>
+<button class="tab" data-panel="kids">🍎 Rumman · റുമ്മാൻ</button>
 </div>
 <div class="grid panel active" id="panel-men"><a class="card" href="https://manaara.pages.dev/courses/?course=aqeeda-basics" target="_blank" rel="noopener"><div class="star">🕌</div><h3>അഖീദ അടിസ്ഥാനം</h3><p>Aqeeda Basics</p><div class="course-meta"><span>8 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=fiqh-basics" target="_blank" rel="noopener"><div class="star">🕌</div><h3>ഫിഖ്ഹ് അടിസ്ഥാനം</h3><p>Fiqh Basics</p><div class="course-meta"><span>8 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=seerah" target="_blank" rel="noopener"><div class="star">🕌</div><h3>സീറത്ത്</h3><p>Seerah</p><div class="course-meta"><span>10 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=quran-intro" target="_blank" rel="noopener"><div class="star">🕌</div><h3>ഖുർആൻ പരിചയം</h3><p>Qur'an Introduction</p><div class="course-meta"><span>8 lessons · Intermediate</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=hadees-intro" target="_blank" rel="noopener"><div class="star">🕌</div><h3>ഹദീസ് പരിചയം</h3><p>Hadith Introduction</p><div class="course-meta"><span>8 lessons · Intermediate</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=arabi-start" target="_blank" rel="noopener"><div class="star">🕌</div><h3>അറബി തുടക്കം</h3><p>Arabic Start</p><div class="course-meta"><span>7 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=kerala-islam" target="_blank" rel="noopener"><div class="star">🕌</div><h3>കേരള ഇസ്‌ലാം</h3><p>Kerala Islam</p><div class="course-meta"><span>8 lessons · Intermediate</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/courses/?course=adab-course" target="_blank" rel="noopener"><div class="star">🕌</div><h3>അദബ്</h3><p>Adab</p><div class="course-meta"><span>8 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a></div>
-<div class="grid panel" id="panel-women"><a class="card" href="https://instagram.com/rushd_institute" target="_blank" rel="noopener"><div class="star">🌸</div><h3>Sidra Circle</h3><p>Live women's course by Ajmal Fouzan Alhikami</p><div class="course-meta"><span>₹200 / month</span><span>Live</span></div><span class="go">Join →</span></a><a class="card" href="https://manaara.pages.dev/sthree/reading-paths/?course=vanitha-fiqh" target="_blank" rel="noopener"><div class="star">🌸</div><h3>വനിതാ ഫിഖ്ഹ്</h3><p>Women's Fiqh</p><div class="course-meta"><span>8 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/sthree/reading-paths/?course=kudumbam" target="_blank" rel="noopener"><div class="star">🌸</div><h3>കുടുംബം</h3><p>Family</p><div class="course-meta"><span>7 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/sthree/reading-paths/?course=sahabiyat" target="_blank" rel="noopener"><div class="star">🌸</div><h3>സഹാബിയാത്ത്</h3><p>Sahabiyat</p><div class="course-meta"><span>4 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/sthree/reading-paths/?course=vanitha-aqeeda" target="_blank" rel="noopener"><div class="star">🌸</div><h3>അഖീദയും ജീവിതവും</h3><p>Aqeeda and Life</p><div class="course-meta"><span>6 lessons · Intermediate</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a></div>
-<div class="grid panel" id="panel-kids"><a class="card" href="https://manaara.pages.dev/kids/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>3–4 വയസ്സ്</h3><p>Ages 3 to 4</p><div class="course-meta"><span>100 levels · Play and learn</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/kids/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>5–6 വയസ്സ്</h3><p>Ages 5 to 6</p><div class="course-meta"><span>100 levels · Stories and duas</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/kids/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>7–8 വയസ്സ്</h3><p>Ages 7 to 8</p><div class="course-meta"><span>100 levels · Qur'an and seerah</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/kids/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>9–10 വയസ്സ്</h3><p>Ages 9 to 10</p><div class="course-meta"><span>100 levels · Fiqh and adab</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://manaara.pages.dev/kids/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>11–12 വയസ്സ്</h3><p>Ages 11 to 12</p><div class="course-meta"><span>100 levels · Aqeeda and history</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a></div>
+<div class="grid panel" id="panel-women"><a class="card" href="https://instagram.com/rushd_institute" target="_blank" rel="noopener"><div class="star">🌸</div><h3>Sidra Circle</h3><p>Live women's course by Ajmal Fouzan Alhikami</p><div class="course-meta"><span>₹200 / month</span><span>Live</span></div><span class="go">Join →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/sidra/courses/#course-vanitha-fiqh" target="_blank" rel="noopener"><div class="star">🌸</div><h3>വനിതാ ഫിഖ്ഹ്</h3><p>Women's Fiqh</p><div class="course-meta"><span>8 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/sidra/courses/#course-kudumbam" target="_blank" rel="noopener"><div class="star">🌸</div><h3>കുടുംബം</h3><p>Family</p><div class="course-meta"><span>7 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/sidra/courses/#course-sahabiyat" target="_blank" rel="noopener"><div class="star">🌸</div><h3>സഹാബിയാത്ത്</h3><p>Sahabiyat</p><div class="course-meta"><span>4 lessons · Beginner</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/sidra/courses/#course-vanitha-aqeeda" target="_blank" rel="noopener"><div class="star">🌸</div><h3>അഖീദയും ജീവിതവും</h3><p>Aqeeda and Life</p><div class="course-meta"><span>6 lessons · Intermediate</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a></div>
+<div class="grid panel" id="panel-kids"><a class="card" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>3–4 വയസ്സ്</h3><p>Ages 3 to 4</p><div class="course-meta"><span>100 levels · Play and learn</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>5–6 വയസ്സ്</h3><p>Ages 5 to 6</p><div class="course-meta"><span>100 levels · Stories and duas</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>7–8 വയസ്സ്</h3><p>Ages 7 to 8</p><div class="course-meta"><span>100 levels · Qur'an and seerah</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>9–10 വയസ്സ്</h3><p>Ages 9 to 10</p><div class="course-meta"><span>100 levels · Fiqh and adab</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a><a class="card" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener"><div class="star">⭐</div><h3>11–12 വയസ്സ്</h3><p>Ages 11 to 12</p><div class="course-meta"><span>100 levels · Aqeeda and history</span><span>Exam</span><span>Certificate</span></div><span class="go">Start course →</span></a></div>
 <script>
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
@@ -106,23 +212,54 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 </script>
 </section>
 <section id="projects">
-<p class="kicker">Under Rushd</p><h2>Our Projects</h2>
-<p class="sub">Two living projects of The Rushd Institute, serving Malayalam Muslims every day.</p>
+<p class="kicker">Related Sites</p><h2>More to Explore</h2>
+<p class="sub">Four related websites for Malayalam Muslims, each with its own home.</p>
 
 <div class="project manara">
 <div>
 <p class="kicker" style="text-align:left;color:#d6be8f">Malayalam Islamic Library</p>
 <h3>Manara ✦ മനാറ</h3>
-<p>A complete Malayalam Islamic library. Qur'an, hadith, aqeeda, fiqh, seerah and history, with special sections for women and children, courses and certificates.</p>
-<div class="chips"><span class="chip">700+ pages</span><span class="chip">Women</span><span class="chip">Kids 500 levels</span><span class="chip">Courses</span><span class="chip">Certificates</span></div>
+<p>A complete Malayalam Islamic library. Qur'an, hadith, aqeeda, fiqh, seerah and history, with basic and deep certificate courses.</p>
+<div class="chips"><span class="chip">700+ pages</span><span class="chip">Deep courses</span><span class="chip">Certificates</span></div>
 <a class="btn gold" href="https://manaara.pages.dev/" target="_blank" rel="noopener">Open Manara →</a>
 </div>
 <div class="mock"><strong>MANARA</strong>
 <div class="row"><span>ഖുർആൻ</span><span>✦</span></div>
 <div class="row"><span>ഹദീസ്</span><span>✦</span></div>
 <div class="row"><span>ചരിത്രം</span><span>✦</span></div>
-<div class="row"><span>വനിതകൾക്ക്</span><span>🌸</span></div>
-<div class="row"><span>കുട്ടികൾക്ക്</span><span>⭐</span></div>
+<div class="row"><span>കോഴ്സുകൾ</span><span>🎓</span></div>
+</div>
+</div>
+
+<div class="project" style="background:linear-gradient(140deg,#7a3b5e,#b45a7d)">
+<div>
+<p class="kicker" style="text-align:left;color:#f3d9c8">For Women</p>
+<h3>Sidra 🌸 സിദ്ര</h3>
+<p>A website for women. 102 articles, four courses and the live Sidra Circle, in a calm rose and gold home.</p>
+<div class="chips"><span class="chip">102 articles</span><span class="chip">Sidra Circle</span><span class="chip">4 courses</span></div>
+<a class="btn gold" href="https://ajmalfouzanalhikami.github.io/sidra/" target="_blank" rel="noopener">Open Sidra →</a>
+</div>
+<div class="mock"><strong>SIDRA</strong>
+<div class="row"><span>വനിതാ ഫിഖ്ഹ്</span><span>🌸</span></div>
+<div class="row"><span>കുടുംബം</span><span>🌸</span></div>
+<div class="row"><span>സഹാബിയാത്ത്</span><span>🌸</span></div>
+<div class="row"><span>Sidra Circle</span><span>🎓</span></div>
+</div>
+</div>
+
+<div class="project" style="background:linear-gradient(140deg,#8e1f2f,#c94f5e)">
+<div>
+<p class="kicker" style="text-align:left;color:#ffe3c2">For Kids</p>
+<h3>Rumman 🍎 റുമ്മാൻ</h3>
+<p>A kids website shaped like a pomegranate. Five age bands, 500 levels, lessons and ten games.</p>
+<div class="chips"><span class="chip">Ages 3 to 12</span><span class="chip">500 levels</span><span class="chip">10 games</span></div>
+<a class="btn gold" href="https://ajmalfouzanalhikami.github.io/rumman/" target="_blank" rel="noopener">Open Rumman →</a>
+</div>
+<div class="mock"><strong>RUMMAN</strong>
+<div class="row"><span>പാഠങ്ങൾ</span><span>🍎</span></div>
+<div class="row"><span>കളികൾ</span><span>⭐</span></div>
+<div class="row"><span>അക്ഷരങ്ങൾ</span><span>✒️</span></div>
+<div class="row"><span>500 levels</span><span>🏆</span></div>
 </div>
 </div>
 
@@ -130,8 +267,8 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 <div>
 <p class="kicker" style="text-align:left;color:#d6be8f">Ramadan Challenge</p>
 <h3>Uturn 🌙 Ramadan Tracker</h3>
-<p>Check in every day of Ramadan. Prayers, fasting, Qur'an, dhikr and charity, with points, streaks, teams and leaderboards for men, women and kids.</p>
-<div class="chips"><span class="chip">Men</span><span class="chip">Women</span><span class="chip">Kids ⭐</span><span class="chip">500+ participants</span><span class="chip">Installable app</span></div>
+<p>Check in every day of Ramadan. Prayers, fasting, Qur'an, dhikr and charity, with points, streaks, teams and leaderboards for men, Sidra women and Rumman kids.</p>
+<div class="chips"><span class="chip">Men</span><span class="chip">Sidra 🌸</span><span class="chip">Rumman 🍎</span><span class="chip">500+ participants</span><span class="chip">Installable app</span></div>
 <a class="btn gold" href="https://uturnramadan.pages.dev/" target="_blank" rel="noopener">Join Uturn →</a>
 </div>
 <div class="mock"><strong>UTURN 🌙</strong>
@@ -163,6 +300,27 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 <footer>
 <img src="assets/logo-dark.png" alt="The Rushd Institute for Islamic Studies">
 <p>The Rushd Institute for Islamic Studies</p>
+<p><a href="https://manaara.pages.dev/">Manara</a> · <a href="https://ajmalfouzanalhikami.github.io/sidra/">Sidra</a> · <a href="https://ajmalfouzanalhikami.github.io/rumman/">Rumman</a> · <a href="https://uturnramadan.pages.dev/">Uturn</a></p>
 <p><a href="https://instagram.com/rushd_institute">@rushd_institute</a> · Madinah · Kerala · Online</p>
 </footer>
+
+<script>
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var targets=document.querySelectorAll('section .card, section .project, section .dark, section h2, section .sub');
+ if(!reduce && 'IntersectionObserver' in window){
+  targets.forEach(function(el){el.classList.add('reveal')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  targets.forEach(function(el){io.observe(el)});
+ }
+ var hero=document.querySelector('.hero'),arch=document.querySelector('.hero .arch');
+ if(hero&&arch&&!reduce&&window.matchMedia('(hover:hover)').matches){
+  hero.addEventListener('pointermove',function(e){
+   var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   arch.style.transform='perspective(1000px) rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg) translateY('+(y*8)+'px)';
+  });
+  hero.addEventListener('pointerleave',function(){arch.style.transform=''});
+ }
+})();
+</script>
 </body></html>
