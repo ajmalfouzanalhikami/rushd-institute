@@ -168,6 +168,53 @@ footer{position:relative;overflow:hidden;background:radial-gradient(700px 320px 
  .project{padding:1.6rem}.mock{transform:perspective(900px) rotateY(-4deg) rotateX(2deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ===== Premium 3D layer 2: Andalusian depth ===== */
+.hero{perspective:1400px}
+.arch-stack{position:relative;width:min(560px,94vw);margin:auto;transform-style:preserve-3d}
+.arch-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);border-radius:999px 999px 36px 36px;pointer-events:none}
+.arch-ring.r1{width:112%;height:108%;border:2px solid rgba(176,141,87,.55);box-shadow:0 34px 70px rgba(6,57,43,.18),inset 0 0 0 10px rgba(255,255,255,.35)}
+.arch-ring.r2{width:124%;height:116%;border:1.5px dashed rgba(11,90,67,.4)}
+.arch-ring.r3{width:98%;height:96%;border:1px solid rgba(214,190,143,.8);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(214,190,143,.12));backdrop-filter:blur(4px)}
+.hero .arch{width:min(520px,92vw)}
+.floor-shadow{width:min(460px,80vw);height:44px;margin:-8px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,57,43,.38),transparent 68%);filter:blur(6px)}
+.shape{position:absolute;pointer-events:none;will-change:transform}
+.shape.oct{width:74px;height:74px;left:9%;bottom:16%;background:linear-gradient(145deg,rgba(255,248,234,.95),rgba(214,190,143,.75));clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);box-shadow:0 24px 44px rgba(176,141,87,.35);animation:floaty 8s ease-in-out infinite}
+.shape.oct2{width:46px;height:46px;right:11%;top:12%;background:linear-gradient(145deg,#eafff4,rgba(11,90,67,.8));clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);animation:floaty 7s ease-in-out infinite reverse}
+.shape.dia{width:38px;height:38px;left:18%;top:14%;background:linear-gradient(145deg,#fff,#d6be8f);transform:rotate(45deg);border-radius:9px;box-shadow:0 18px 36px rgba(176,141,87,.4);animation:diamondFloat 6.5s ease-in-out infinite}
+.shape.dia2{width:26px;height:26px;right:20%;bottom:18%;background:linear-gradient(145deg,#fff8ea,#b08d57);transform:rotate(45deg);border-radius:7px;box-shadow:0 14px 30px rgba(176,141,87,.4);animation:diamondFloat 5.5s ease-in-out infinite reverse}
+.shape.ring{width:110px;height:110px;right:5%;bottom:24%;border:14px solid rgba(176,141,87,.35);border-radius:50%;box-shadow:0 26px 50px rgba(176,141,87,.25),inset 0 0 24px rgba(176,141,87,.2);animation:floaty 9s ease-in-out infinite}
+.shape.ring2{width:64px;height:64px;left:4%;top:38%;border:10px solid rgba(11,90,67,.28);border-radius:50%;animation:floaty 7.5s ease-in-out infinite reverse}
+@keyframes diamondFloat{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(52deg) translateY(-15px)}}
+.orb.o4{width:210px;height:210px;left:38%;top:-70px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(214,190,143,.55) 55%,transparent 72%);filter:blur(10px);animation:orbPulse 9s ease-in-out infinite}
+.orb.o5{width:130px;height:130px;right:28%;top:6%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(180,90,125,.4) 58%,transparent 72%);filter:blur(8px);animation:orbPulse 11s ease-in-out infinite reverse}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.14);opacity:.9}}
+section:before{content:"";position:absolute;inset:18px 0;border-radius:40px;pointer-events:none;opacity:.35;
+ background:repeating-linear-gradient(45deg,rgba(176,141,87,.14) 0 1px,transparent 1px 38px),repeating-linear-gradient(-45deg,rgba(176,141,87,.14) 0 1px,transparent 1px 38px);
+ -webkit-mask-image:radial-gradient(75% 70% at 50% 50%,#000 20%,transparent 80%);mask-image:radial-gradient(75% 70% at 50% 50%,#000 20%,transparent 80%)}
+section>*{position:relative;z-index:1}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,252,245,.42));backdrop-filter:blur(14px);border:1px solid rgba(214,190,143,.65);border-radius:32px;box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,.8)}
+.tabs{gap:.8rem;padding:.65rem;border-radius:999px;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(247,243,235,.5));backdrop-filter:blur(12px);border:1px solid rgba(176,141,87,.5);box-shadow:0 22px 46px rgba(6,57,43,.16),inset 0 1px 0 #fff;width:fit-content;max-width:94vw;margin-left:auto;margin-right:auto;transform:perspective(800px) rotateX(5deg)}
+.tab{transform:translateZ(0);border-color:transparent;background:linear-gradient(160deg,#fff,#f4ecd9)}
+.tab.active{transform:translateY(-4px) scale(1.04);box-shadow:0 24px 44px rgba(6,57,43,.38),0 6px 0 #042a20,inset 0 1px 0 rgba(255,255,255,.35)}
+.tab:active{transform:translateY(1px) scale(.99);box-shadow:0 8px 18px rgba(6,57,43,.25)}
+.card{will-change:transform}
+.card .star{animation:iconBob 5s ease-in-out infinite}
+@keyframes iconBob{0%,100%{transform:translateZ(30px) translateY(0) rotate(0)}50%{transform:translateZ(38px) translateY(-5px) rotate(-3deg)}}
+.project{perspective:1100px}
+.mock{position:relative}
+.mock:before{content:"✦";position:absolute;right:-16px;top:-22px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff8ea,#d6be8f);color:#7a5c22;font-size:1.3rem;box-shadow:0 18px 36px rgba(0,0,0,.3),inset 0 1px 0 #fff;animation:floaty 6s ease-in-out infinite;z-index:2}
+.mock:after{content:"";position:absolute;left:8%;right:8%;bottom:-24px;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),transparent 68%);filter:blur(6px)}
+.founder-photo{position:relative;display:inline-block;padding:9px;border-radius:50%;
+ background:conic-gradient(from 210deg,#d6be8f,#fff3d6,#b08d57,#0b5a43,#d6be8f);
+ box-shadow:0 30px 64px rgba(0,0,0,.45),0 0 0 10px rgba(214,190,143,.14),0 0 64px rgba(214,190,143,.45);animation:ringGlow 5s ease-in-out infinite}
+.founder-photo img{display:block;width:200px;height:200px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,248,234,.9)}
+@keyframes ringGlow{0%,100%{box-shadow:0 30px 64px rgba(0,0,0,.45),0 0 0 10px rgba(214,190,143,.12),0 0 44px rgba(214,190,143,.35)}50%{box-shadow:0 34px 72px rgba(0,0,0,.5),0 0 0 14px rgba(214,190,143,.2),0 0 84px rgba(214,190,143,.6)}}
+.dark .btn.gold{transform:translateZ(20px)}
+.reveal{transform:translateY(40px) rotateX(7deg);transform-origin:50% 100%}
+.reveal.in{transform:none}
+@media(max-width:640px){.shape.ring,.shape.oct{display:none}.arch-ring.r2{display:none}.tabs{border-radius:28px}.tab{padding:.75rem 1.05rem;font-size:.95rem}.founder-photo img{width:168px;height:168px}}
+@media(hover:none){.card:hover{transform:none}.project:hover{transform:none}}
 </style></head><body>
 <header>
 <a href="#"><img src="assets/logo.png" alt="The Rushd Institute"></a>
@@ -175,8 +222,8 @@ footer{position:relative;overflow:hidden;background:radial-gradient(700px 320px 
 <a class="btn gold" href="#courses">Join</a>
 </header>
 
-<div class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="fstar s1">✦</span><span class="fstar s2">✦</span><span class="fstar s3">✦</span><span class="fstar s4">✦</span>
-<div class="arch"><img class="frame" src="assets/arch.png" alt=""><img class="logo" src="assets/logo.png" alt="The Rushd Institute for Islamic Studies"></div>
+<div class="hero"><span class="orb o4" data-depth="10"></span><span class="orb o5" data-depth="16"></span><span class="shape oct" data-depth="26"></span><span class="shape oct2" data-depth="34"></span><span class="shape dia" data-depth="40"></span><span class="shape dia2" data-depth="30"></span><span class="shape ring" data-depth="18"></span><span class="shape ring2" data-depth="22"></span><span class="orb o1" data-depth="20"></span><span class="orb o2" data-depth="28"></span><span class="orb o3" data-depth="38"></span><span class="fstar s1" data-depth="44">✦</span><span class="fstar s2" data-depth="36">✦</span><span class="fstar s3" data-depth="48">✦</span><span class="fstar s4" data-depth="32">✦</span>
+<div class="arch-stack" data-depth="8"><span class="arch-ring r2"></span><span class="arch-ring r1"></span><span class="arch-ring r3"></span><div class="arch"><img class="frame" src="assets/arch.png" alt=""><img class="logo" src="assets/logo.png" alt="The Rushd Institute for Islamic Studies"></div></div><div class="floor-shadow"></div>
 <h1>Knowledge with light.<br>Learning with heart.</h1>
 <p class="lede">The Rushd Institute for Islamic Studies offers clear, authentic online Islamic learning for Malayalam speakers everywhere.</p>
 <div class="gold-divider"><i></i><b>✦</b><i></i></div><div class="actions"><a class="btn gold" href="#courses">View courses</a><a class="btn ghost" href="#about">About Rushd</a></div>
@@ -235,8 +282,8 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 <div>
 <p class="kicker" style="text-align:left;color:#f3d9c8">For Women</p>
 <h3>Sidra 🌸 സിദ്ര</h3>
-<p>A website for women. 102 articles, four courses and the live Sidra Circle, in a calm rose and gold home.</p>
-<div class="chips"><span class="chip">102 articles</span><span class="chip">Sidra Circle</span><span class="chip">4 courses</span></div>
+<p>A website for women. 123 articles, four courses and the live Sidra Circle, in a calm rose and gold home.</p>
+<div class="chips"><span class="chip">123 articles</span><span class="chip">Sidra Circle</span><span class="chip">4 courses</span></div>
 <a class="btn gold" href="https://sidra-women.pages.dev/" target="_blank" rel="noopener">Open Sidra →</a>
 </div>
 <div class="mock"><strong>SIDRA</strong>
@@ -251,8 +298,8 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 <div>
 <p class="kicker" style="text-align:left;color:#ffe3c2">For Kids</p>
 <h3>Rumman 🍎 റുമ്മാൻ</h3>
-<p>A kids website shaped like a pomegranate. Five age bands, 500 levels, lessons and ten games.</p>
-<div class="chips"><span class="chip">Ages 3 to 12</span><span class="chip">500 levels</span><span class="chip">10 games</span></div>
+<p>A kids website shaped like a pomegranate. Five age bands, 500 levels, lessons and 32 games.</p>
+<div class="chips"><span class="chip">Ages 3 to 12</span><span class="chip">500 levels</span><span class="chip">32 games</span></div>
 <a class="btn gold" href="https://rumman-kids.pages.dev/" target="_blank" rel="noopener">Open Rumman →</a>
 </div>
 <div class="mock"><strong>RUMMAN</strong>
@@ -280,13 +327,7 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
 </div>
 </div>
 </section>
-<section id="founder">
-<div class="dark">
-<img src="assets/logo-dark.png" alt="The Rushd Institute">
-<h2>Ajmal Fouzan Alhikami</h2>
-<p>Founder and Director. Student at the College of Arabic and Humanities, Islamic University of Madinah. Hafiz of the Qur'an, Malayalam Islamic teacher, writer and speaker.</p>
-</div>
-</section>
+<section id="founder"><div class="dark" style="text-align:center"><p class="kicker">Founder</p><span class="founder-photo"><img src="assets/founder.jpg" alt="Ajmal Fouzan Alhikami" width="200" height="200"></span><h2>Ajmal Fouzan Alhikami</h2><p>Malayalam Islamic teacher, writer and speaker. Student at the Islamic University of Madinah, hafiz. Founder and Director of The Rushd Institute.</p><p><a class="btn gold" href="https://ajmalfouzanalhikami.github.io/" target="_blank" rel="noopener">Know me better →</a></p></div></section>
 
 <section id="contact">
 <p class="kicker">Contact</p><h2>Begin your journey</h2>
@@ -321,6 +362,32 @@ b.classList.add('active');document.getElementById('panel-'+b.dataset.panel).clas
   });
   hero.addEventListener('pointerleave',function(){arch.style.transform=''});
  }
+})();
+</script>
+
+<script>
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(reduce||!fine)return;
+ var hero=document.querySelector('.hero');
+ if(hero){
+  var layers=hero.querySelectorAll('[data-depth]');
+  hero.addEventListener('pointermove',function(e){
+   var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   layers.forEach(function(el){var d=parseFloat(el.dataset.depth)||14;
+    el.style.translate=(-x*d)+'px '+(-y*d)+'px';});
+  });
+  hero.addEventListener('pointerleave',function(){layers.forEach(function(el){el.style.translate='';});});
+ }
+ document.querySelectorAll('.card,.project').forEach(function(el){
+  el.addEventListener('pointermove',function(e){
+   var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   var lift=el.classList.contains('project')?7:10;
+   el.style.transform='perspective(1000px) translateY(-'+lift+'px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)';
+  });
+  el.addEventListener('pointerleave',function(){el.style.transform='';});
+ });
 })();
 </script>
 </body></html>
