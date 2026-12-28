@@ -711,12 +711,16 @@ html{scroll-padding-bottom:110px}
  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
  .hero{padding-bottom:calc(2.6rem + 92px)!important}
  /* tighten the hero rhythm so the first buttons sit above the pill on a short phone */
- .hero{padding-top:1.2rem!important}
- .hero h1{margin:.75rem 0 .55rem}
- .hero .lede{margin-bottom:.6rem}
- .hero .gold-divider{margin:.5rem auto}
- .hero .actions{margin-top:.3rem}
- .hero-points{margin-top:.6rem}
+ .hero{padding-top:.9rem!important}
+ .hero h1{font-size:clamp(2.05rem,9.6vw,2.9rem);margin:.6rem 0 .45rem}
+ .hero .lede{font-size:.98rem;margin-bottom:.45rem}
+ .hero .gold-divider{margin:.4rem auto}
+ .hero .actions{margin-top:.2rem}
+ .hero-points{margin-top:.5rem}
+ @media(max-height:700px){
+  .hero .lede{font-size:.94rem}
+  .hero h1{font-size:clamp(1.95rem,9vw,2.6rem)}
+ }
  /* Bottom nav: one gap between every item, equal padding at both ends */
  .ux-bottom{padding:6px 8px!important;gap:6px!important;justify-content:space-between}
  .ux-bottom a{flex:1 1 0!important;min-width:0!important;padding:10px 6px!important;font-size:12.5px!important;line-height:1.25!important;border-radius:16px;white-space:nowrap}
