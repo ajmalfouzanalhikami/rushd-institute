@@ -1,0 +1,28 @@
+name: Apply site update
+on:
+  push:
+    paths:
+      - site-rushd.zip
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site zip
+        run: |
+          mkdir -p /tmp/site
+          unzip -o site-rushd.zip -d /tmp/site
+          if [ ! -f /tmp/site/index.html ] && [ $(find /tmp/site -maxdepth 1 -type d | wc -l) -eq 2 ]; then inner=$(find /tmp/site -maxdepth 1 -type d | tail -1); cp -a "$inner"/. /tmp/site/; fi
+          test -f /tmp/site/index.html
+          rm -rf .github assets _headers index.html site-rushd.zip
+          cp -a /tmp/site/. .
+      - name: Commit unpacked site
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Publish Rushd professionals only site"
+          git push
