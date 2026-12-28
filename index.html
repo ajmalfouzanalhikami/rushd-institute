@@ -40,6 +40,20 @@ footer{background:var(--deep);color:#d8eadf;text-align:center;padding:3rem 1.2re
 footer img{width:260px;max-width:80vw}
 footer a{color:var(--lgold);font-weight:700}
 @media(max-width:640px){nav{display:none}header{justify-content:center}}
+
+.project{display:grid;gap:1.4rem;align-items:center;border-radius:32px;padding:2.2rem;margin:1.2rem 0;color:#fff;overflow:hidden;position:relative}
+@media(min-width:820px){.project{grid-template-columns:1.2fr .8fr}}
+.project.manara{background:linear-gradient(140deg,#06392b,#0b5a43)}
+.project.uturn{background:linear-gradient(140deg,#1d2b53,#0b5a43 60%,#7a3b5e)}
+.project h3{font-family:Cinzel,serif;font-size:2.2rem;margin:.3rem 0;color:#fff}
+.project p{color:#e6f2ea}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(214,190,143,.6);font-size:.9rem;font-weight:600}
+.mock{background:rgba(255,255,255,.96);color:#17352a;border-radius:24px;padding:1.3rem;box-shadow:0 24px 50px rgba(0,0,0,.3);transform:rotate(-1.5deg)}
+.mock strong{font-family:Cinzel,serif;color:#06392b}
+.mock .row{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid #eee5cb}
+.course-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.course-meta span{background:#f1ead6;color:#6b5518;padding:.3rem .7rem;border-radius:999px;font-size:.85rem;font-weight:700}
 </style></head><body>
 <header>
 <a href="#"><img src="assets/logo.png" alt="The Rushd Institute"></a>
@@ -71,18 +85,50 @@ footer a{color:var(--lgold);font-weight:700}
 <div class="card"><div class="star">🌸</div><h3>Sidra Circle</h3><p>Women's course taught by Ajmal Fouzan Alhikami. Aqeeda, fiqh, seerah and heart purification.</p><p class="price">₹200<span style="font-size:1rem"> / month</span></p><a class="btn gold" href="#contact">Join Sidra Circle</a></div>
 <div class="card"><div class="star">🕌</div><h3>Foundations</h3><p>Tawhid, prayer, fasting and daily fiqh. The essentials every Muslim needs, step by step.</p><p class="price">Soon</p><a class="btn ghost" href="#contact">Ask about it</a></div>
 <div class="card"><div class="star">⭐</div><h3>Young Learners</h3><p>Qur'an, duas, stories of the Prophets and good manners for children, taught with love.</p><p class="price">Soon</p><a class="btn ghost" href="#contact">Ask about it</a></div>
+<div class="card"><div class="star">📖</div><h3>Seerah Journey</h3><p>The life of the Prophet ﷺ, Makkah to Madinah, in story form with lessons for today.</p><div class="course-meta"><span>All levels</span><span>Malayalam</span><span>Weekly</span></div><p class="price">Soon</p><a class="btn ghost" href="#contact">Ask about it</a></div>
+<div class="card"><div class="star">🕌</div><h3>Fiqh of Worship</h3><p>Purification, prayer, fasting, zakat and hajj with evidences and madhab differences explained clearly.</p><div class="course-meta"><span>Intermediate</span><span>Malayalam</span><span>Weekly</span></div><p class="price">Soon</p><a class="btn ghost" href="#contact">Ask about it</a></div>
+<div class="card"><div class="star">✒️</div><h3>Arabic for Beginners</h3><p>Read and understand Qur'anic Arabic. Letters, words and grammar made gentle and clear.</p><div class="course-meta"><span>Beginner</span><span>Arabic + Malayalam</span><span>Weekly</span></div><p class="price">Soon</p><a class="btn ghost" href="#contact">Ask about it</a></div>
 </div>
 </section>
 
 <section id="projects">
 <p class="kicker">Under Rushd</p><h2>Our Projects</h2>
-<p class="sub">Manara and Uturn are projects of The Rushd Institute for Islamic Studies.</p>
-<div class="grid2 grid">
-<div class="card"><div class="star">✦</div><h3>Manara</h3><p>Malayalam Islamic library. Qur'an, hadith, aqeeda, fiqh, history, women and kids sections, courses with certificates.</p><a class="btn gold" href="https://manaara.pages.dev/" target="_blank" rel="noopener">Open Manara</a></div>
-<div class="card"><div class="star">🌙</div><h3>Uturn Ramadan Tracker</h3><p>Daily Ramadan check-in for men, women and kids. Points, streaks, teams and leaderboards.</p><a class="btn gold" href="https://uturnramadan.pages.dev/" target="_blank" rel="noopener">Open Uturn</a></div>
+<p class="sub">Two living projects of The Rushd Institute, serving Malayalam Muslims every day.</p>
+
+<div class="project manara">
+<div>
+<p class="kicker" style="text-align:left;color:#d6be8f">Malayalam Islamic Library</p>
+<h3>Manara ✦ മനാറ</h3>
+<p>A complete Malayalam Islamic library. Qur'an, hadith, aqeeda, fiqh, seerah and history, with special sections for women and children, courses and certificates.</p>
+<div class="chips"><span class="chip">700+ pages</span><span class="chip">Women</span><span class="chip">Kids 500 levels</span><span class="chip">Courses</span><span class="chip">Certificates</span></div>
+<a class="btn gold" href="https://manaara.pages.dev/" target="_blank" rel="noopener">Open Manara →</a>
+</div>
+<div class="mock"><strong>MANARA</strong>
+<div class="row"><span>ഖുർആൻ</span><span>✦</span></div>
+<div class="row"><span>ഹദീസ്</span><span>✦</span></div>
+<div class="row"><span>ചരിത്രം</span><span>✦</span></div>
+<div class="row"><span>വനിതകൾക്ക്</span><span>🌸</span></div>
+<div class="row"><span>കുട്ടികൾക്ക്</span><span>⭐</span></div>
+</div>
+</div>
+
+<div class="project uturn">
+<div>
+<p class="kicker" style="text-align:left;color:#d6be8f">Ramadan Challenge</p>
+<h3>Uturn 🌙 Ramadan Tracker</h3>
+<p>Check in every day of Ramadan. Prayers, fasting, Qur'an, dhikr and charity, with points, streaks, teams and leaderboards for men, women and kids.</p>
+<div class="chips"><span class="chip">Men</span><span class="chip">Women</span><span class="chip">Kids ⭐</span><span class="chip">500+ participants</span><span class="chip">Installable app</span></div>
+<a class="btn gold" href="https://uturnramadan.pages.dev/" target="_blank" rel="noopener">Join Uturn →</a>
+</div>
+<div class="mock"><strong>UTURN 🌙</strong>
+<div class="row"><span>ഫജ്റ് Fajr</span><strong>+10</strong></div>
+<div class="row"><span>നോമ്പ് Fasting</span><strong>+30</strong></div>
+<div class="row"><span>തറാവീഹ് Taraweeh</span><strong>+20</strong></div>
+<div class="row"><span>Streak 🔥</span><strong>7 days</strong></div>
+<div class="row"><span>Leaderboard</span><strong>#1 🏆</strong></div>
+</div>
 </div>
 </section>
-
 <section id="founder">
 <div class="dark">
 <img src="assets/logo-dark.png" alt="The Rushd Institute">
