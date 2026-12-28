@@ -1,0 +1,29 @@
+name: Apply site update
+on:
+  push:
+    paths:
+      - "site-*.zip"
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site files over repo root
+        run: |
+          for z in site-*.zip; do
+            [ -f "$z" ] || continue
+            echo "Applying $z"
+            unzip -o "$z"
+            rm -f "$z"
+          done
+          rm -rf .github
+      - name: Commit published site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish paid certificate courses"
+          git push
