@@ -1,0 +1,25 @@
+name: Apply site update
+on:
+  push:
+    paths: ["site-rushd.zip"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site files with zip contents
+        run: |
+          mkdir -p /tmp/site
+          unzip -o site-rushd.zip -d /tmp/site
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          rm -f site-rushd.zip
+      - name: Commit applied update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish professional deep courses" || echo "No changes"
+          git push
