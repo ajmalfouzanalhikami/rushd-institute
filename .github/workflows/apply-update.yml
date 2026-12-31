@@ -1,0 +1,24 @@
+name: Apply site update
+on:
+  push:
+    paths:
+      - 'site-rushd-malayalam.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack update
+        run: |
+          unzip -o site-rushd-malayalam.zip
+          rm site-rushd-malayalam.zip
+          rm .github/workflows/apply-update.yml
+      - name: Commit
+        run: |
+          git config user.name "ajmalfouzanalhikami"
+          git config user.email "commonm414@gmail.com"
+          git add -A
+          git commit -m "Add Malayalam line and category labels to Rushd homepage"
+          git push
